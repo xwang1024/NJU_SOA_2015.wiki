@@ -84,3 +84,12 @@ self ancestor preceding descendant（后代） following
             </html>  
         </xsl:template>  
     </xsl:stylesheet>  
+
+### 常见节点
+apply-templates：在templates中使用，对这个templates中match的所有节点应用模板转换，如果有规则就按照规则，没有规则就保留文字
+call-template：可以直观理解为把另一个模板的内容加在此处，需要提供另一个模板的name
+for-each：提供一个select规则，对select到的所有元素应用如下规则
+if：提供test条件，等于判断使用单等号
+choose（when when otherwise）：在when中使用test条件判断，相当于switch
+value-of：select元素进行取值
+element：生成xml元素可套element或attribute
