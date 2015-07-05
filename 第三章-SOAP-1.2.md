@@ -46,7 +46,10 @@
 
 ## SOAP绑定
 指明SOAP消息在某个协议上应该怎么传输叫做SOAP绑定
-SOAP消息传递时需要指明特性：例如是否加密？两个端点之间应该如何交互？这种Feature和协议是密切相关的，因此在每一个hop都要指定独有的Feature叫做MEP(Message exchange pattern(s))，内置的MEP有两种，一种是Req-Res(对应HTTP POST)另一种是纯Res(对应HTTP GET)
+SOAP消息传递时需要指明特性：例如是否加密？两个端点之间应该如何交互？这种Feature和协议是密切相关的，因此在每一个hop都要指定独有的Feature叫做MEP(Message exchange pattern(s))，内置的MEP有两种，一种是Req-Res(对应HTTP POST)另一种是纯Res(对应HTTP GET)  
+一般使用纯Res的方式，因为人们认为这种方式比较安全，没有对后台操作，而且在Url中可以看到相应的数据而不是在Envelope中，对于某些请求中需要Header以及请求的对象无法转换为query的时候，使用Req-Res，但是在Url的Query中仍然可以保留类似于操作ID的元素，这样叫做Web-friendly
 
-
+### MTOM
+MTOM（Message Transmission Optimization Mechanism）是一种机制，用来以原始字节形式传输包含SOAP消息的较大二进制附件，从而使所传输的消息较小。  
+在大量数据情况下，如果数据依然进行Base64编码,会带来33%的额外开销，这样的情况对于大量数据交换的情况是无法容忍的。MTOM 就是针对SOAP 消息传输的基础上提出的改进办法。对于大量数据的传递，不会进行进行Base64编码，而是直接以附件的二进制原始数据的形式封装在SOAP消息的 MIME 部分，进行传输。SOAP 消息通过指向随其发送的 MIME 部分来引用二进制内容，另外包括SOAP基本的XML 数据，这些还是Base64编码。因为此模型与简单邮件协议SMTP 模型基本一致。
 
