@@ -37,13 +37,16 @@
 
 ### Body
 * 包含具体的信息，请求和响应的body一般却完全不同
+* env:Fault：code(value,subcode),reason(text),detail(平台相关),node,role
 
 ### RPC
 * header中包含附属信息
 * body的唯一子节点的节点名表示方法名，内部的元素为参数
 * response中可以包含多个返回参数
 
-## SOAP的组成元素
+## SOAP绑定
+指明SOAP消息在某个协议上应该怎么传输叫做SOAP绑定
+SOAP消息传递时需要指明特性：例如是否加密？两个端点之间应该如何交互？这种Feature和协议是密切相关的，因此在每一个hop都要指定独有的Feature叫做MEP(Message exchange pattern(s))，内置的MEP有两种，一种是Req-Res(对应HTTP POST)另一种是纯Res(对应HTTP GET)
 
 
 
