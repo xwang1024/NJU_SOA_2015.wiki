@@ -53,6 +53,15 @@ bookstore//book | 选择属于 bookstore 元素的后代的所有 book 元素，
 /bookstore/book[price>35.00] | 选取 bookstore 元素的所有 book 元素，且其中的 price 元素的值须大于 35.00。
 /bookstore/book[price>35.00]/title | 选取 bookstore 元素中的 book 元素的所有 title 元素，且其中的 price 元素的值须大于 35.00。
 
+通配符 | 描述
+---- | ----
+* | 匹配任何元素节点。
+@* | 匹配任何属性节点。
+node() | 匹配任何类型的节点。
+
+通过在路径表达式中使用“|”运算符，可以选取若干个路径。
+
+
 ### 节点关系
 self ancestor preceding descendant（后代） following
 
