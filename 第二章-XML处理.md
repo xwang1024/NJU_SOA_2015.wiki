@@ -65,3 +65,22 @@ node() | 匹配任何类型的节点。
 ### 节点关系
 self ancestor preceding descendant（后代） following
 
+## XSLT
+
+### 处理过程
+读取 -> 模式匹配 -> 转换
+
+### 实例
+    <?xml version="1.0" encoding="iso-8859-1"?>  
+    <xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl">  
+        <xsl:template match="/">  
+            <html>  
+            <head>  
+                <title>First XSLT example</title>  
+            </head>  
+            <body>  
+                <p><xsl:value-of select="greeting"/></p>  
+            </body>  
+            </html>  
+        </xsl:template>  
+    </xsl:stylesheet>  
